@@ -78,6 +78,29 @@ Write-Host "Collection synchronized:" `
 Write-Host $Destination `
     -ForegroundColor DarkGray
 
+
+# ------------------------------------------------------------
+# FAST TRAVEL: DEPLOY ASSETS
+# ------------------------------------------------------------
+
+$SourceAssets = Join-Path $PSScriptRoot "Assets"
+$DestinationAssets = Join-Path $DestinationFolder "Assets"
+
+if (Test-Path $SourceAssets) {
+
+    New-Item 
+        -ItemType Directory 
+        -Path $DestinationAssets 
+        -Force | Out-Null
+
+    Copy-Item 
+        -Path (Join-Path $SourceAssets "*") 
+        -Destination $DestinationAssets 
+        -Recurse 
+        -Force
+
+    Write-Host "Collection assets synchronized." -ForegroundColor Green
+}
 # ------------------------------------------------------------
 # ENSURE PROFILE EXISTS
 # ------------------------------------------------------------

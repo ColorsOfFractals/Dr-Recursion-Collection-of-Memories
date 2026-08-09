@@ -88,6 +88,10 @@ function Pause-Spiral {
 function Show-Journal {
 
     Clear-Host
+    # MEMORY SYSTEM: JOURNAL PORTRAIT
+    $Portrait = Join-Path $PSScriptRoot "Assets\Dr-Recursion.ans"
+    Write-AnsiArt -Path $Portrait
+
 
     Write-Host ""
     Write-Host "╔══════════════════════════════════════════════╗" `
@@ -125,6 +129,33 @@ Someone must decide they are worth keeping.
     Pause-Spiral
 }
 
+
+# MEMORY SYSTEM: ANSI PORTRAIT RENDERER
+function Write-AnsiArt {
+    param(
+        [Parameter(Mandatory)]
+        [string]$Path
+    )
+
+    if (-not (Test-Path $Path)) {
+        return
+    }
+
+    [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    $OutputEncoding = [Console]::OutputEncoding
+
+    $Ansi = [System.IO.File]::ReadAllText(
+        $Path,
+        [System.Text.Encoding]::UTF8
+    )
+
+    [Console]::Write($Ansi)
+
+    $ESC = [char]27
+    [Console]::Write("$ESC[0m")
+    Write-Host ""
+}
 # ------------------------------------------------------------
 # MEMORIES
 # ------------------------------------------------------------
